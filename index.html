@@ -6,6 +6,8 @@
 <meta name="theme-color" content="#4E3580">
 <title>Олеся Ягода · Планирование путешествий</title>
 <meta name="description" content="Планирование самостоятельных путешествий под ключ: билеты, маршрут, жильё и план по дням в одной таблице. Поездки вокруг концертов и фестивалей. Сопровождение во время поездки.">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/favicon.svg">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/literata@5/500.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/literata@5/600.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/literata@5/500-italic.css">
@@ -154,7 +156,9 @@ header nav a.cta{color:var(--accent);font-weight:600}
 .factors ul li{min-width:0;hyphens:manual}
 .factors ul li::marker{color:var(--accent)}
 .factors p{margin:18px 0 0;font-size:16px;color:var(--ink);font-weight:500;hyphens:manual}
-.factors .btn{margin-top:20px}
+
+/* кнопка на лиловом фоне, под белой карточкой */
+.panel-cta{margin-top:24px;display:flex;flex-wrap:wrap;gap:12px}
 
 .promise{margin:28px 0 0;padding:4px 0 4px 20px;border-left:3px solid var(--accent);font-size:clamp(17px,4vw,19px);color:var(--ink);max-width:100%;hyphens:auto;overflow-wrap:break-word}
 
@@ -165,6 +169,16 @@ header nav a.cta{color:var(--accent);font-weight:600}
 .concert ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px;font-size:16px;color:var(--text)}
 .concert ul li::marker{color:var(--accent)}
 .concert .btn{margin-top:24px}
+
+/* на телефоне кнопки в блоках — на всю ширину, текст по центру */
+@media (max-width:600px){
+  .concert .btn,
+  .panel-cta .btn{
+    width:100%;justify-content:center;text-align:center;
+    font-size:15px;line-height:1.3;padding:12px 18px;
+  }
+  .panel-cta{display:block}
+}
 
 /* что вы получаете */
 .sub{font-size:clamp(16px,4vw,18px);color:var(--muted);margin:-16px 0 28px;max-width:none;text-wrap:pretty;hyphens:manual}
@@ -377,6 +391,8 @@ footer .wrap{padding-top:24px;padding-bottom:24px;font-size:14px;color:var(--mut
         <li>Нужно ли сопровождение во время поездки</li>
       </ul>
       <p>Рассчитаю и озвучу стоимость до оплаты.</p>
+    </div>
+    <div class="panel-cta">
       <a href="#contact" class="btn btn-fill">Спланировать поездку</a>
     </div>
   </div>
