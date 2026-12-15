@@ -59,8 +59,44 @@ header .wrap{padding-top:14px;padding-bottom:14px;display:flex;flex-wrap:wrap;ga
 header nav{display:flex;gap:22px;flex-wrap:wrap;align-items:center}
 header nav a{font-size:15px;text-decoration:none;color:var(--muted);font-weight:500}
 header nav a:hover{color:var(--ink)}
-header nav a.cta{color:var(--accent);font-weight:600}
-@media (max-width:640px){header nav a:not(.cta){display:none}}
+
+/* кнопка в шапке: заливка + пульсирующее кольцо */
+header nav a.cta{
+  color:#fff;font-weight:600;
+  background:var(--accent);
+  padding:11px 22px;
+  border-radius:999px;
+  display:inline-flex;align-items:center;justify-content:center;
+  position:relative;
+  box-shadow:0 4px 14px rgba(78,53,128,.28);
+  transition:background .18s, box-shadow .18s, transform .18s;
+}
+header nav a.cta:hover,
+header nav a.cta:focus-visible{
+  background:var(--accent-dark);color:#fff;
+  transform:translateY(-1px);
+  box-shadow:0 6px 20px rgba(78,53,128,.42);
+}
+header nav a.cta:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+header nav a.cta::after{
+  content:"";position:absolute;inset:0;border-radius:inherit;
+  box-shadow:0 0 0 0 rgba(78,53,128,.45);
+  animation:ctaRing 3s ease-out infinite;
+  pointer-events:none;
+}
+@keyframes ctaRing{
+  0%{box-shadow:0 0 0 0 rgba(78,53,128,.45)}
+  55%,100%{box-shadow:0 0 0 10px rgba(78,53,128,0)}
+}
+@media (prefers-reduced-motion:reduce){
+  header nav a.cta::after{animation:none}
+  header nav a.cta:hover,
+  header nav a.cta:focus-visible{transform:none}
+}
+@media (max-width:640px){
+  header nav a:not(.cta){display:none}
+  header nav a.cta{font-size:15px;padding:11px 20px}
+}
 
 /* фотопленка */
 .filmstrip{background:var(--film);position:relative;overflow:hidden;display:flex;justify-content:center}
