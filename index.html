@@ -154,6 +154,7 @@ header nav a.cta{color:var(--accent);font-weight:600}
 .factors ul li{min-width:0;hyphens:manual}
 .factors ul li::marker{color:var(--accent)}
 .factors p{margin:18px 0 0;font-size:16px;color:var(--ink);font-weight:500;hyphens:manual}
+.factors .btn{margin-top:20px}
 
 .promise{margin:28px 0 0;padding:4px 0 4px 20px;border-left:3px solid var(--accent);font-size:clamp(17px,4vw,19px);color:var(--ink);max-width:100%;hyphens:auto;overflow-wrap:break-word}
 
@@ -163,7 +164,7 @@ header nav a.cta{color:var(--accent);font-weight:600}
 .concert p{color:var(--text);margin:0;font-size:17px}
 .concert ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px;font-size:16px;color:var(--text)}
 .concert ul li::marker{color:var(--accent)}
-.concert .btn{margin-top:22px}
+.concert .btn{margin-top:24px}
 
 /* что вы получаете */
 .sub{font-size:clamp(16px,4vw,18px);color:var(--muted);margin:-16px 0 28px;max-width:none;text-wrap:pretty;hyphens:manual}
@@ -199,11 +200,16 @@ header nav a.cta{color:var(--accent);font-weight:600}
 .lightbox{position:fixed;inset:0;z-index:50;background:rgba(18,14,24,.94);display:none;overflow:auto;padding:16px;-webkit-overflow-scrolling:touch}
 .lightbox.open{display:block}
 .lightbox-inner{max-width:1100px;margin:0 auto;padding:48px 0 44px;display:flex;flex-direction:column;gap:14px}
-.lightbox img{display:block;width:100%;height:auto;border-radius:8px;background:#fff}
+.lightbox img{display:block;width:100%;height:auto;border-radius:8px;background:#fff;cursor:zoom-in}
+.lightbox.zoomed .lightbox-inner{max-width:none;align-items:flex-start}
+.lightbox.zoomed img{width:auto;max-width:none;cursor:zoom-out}
 .lightbox .lb-cap{color:#fff;font-size:14px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
 .lightbox .lb-cap b{font-weight:600;font-size:15px}
-.lightbox .lb-cap a{color:var(--lilac);text-decoration:none}
-.lightbox .lb-cap a:hover{text-decoration:underline}
+.lightbox .lb-zoom{
+  border:0;background:rgba(255,255,255,.16);color:#fff;font-family:inherit;font-size:14px;font-weight:500;
+  padding:9px 18px;border-radius:999px;cursor:pointer;transition:background .15s;
+}
+.lightbox .lb-zoom:hover{background:rgba(255,255,255,.3)}
 .lightbox .lb-note{display:none;color:#D5CCDE;font-size:14px;line-height:1.6;border:1px dashed #6B5E7A;border-radius:12px;padding:28px 20px;text-align:center}
 .lightbox .lb-close{
   position:fixed;top:14px;right:14px;width:44px;height:44px;border-radius:50%;
@@ -371,6 +377,7 @@ footer .wrap{padding-top:24px;padding-bottom:24px;font-size:14px;color:var(--mut
         <li>Нужно ли сопровождение во время поездки</li>
       </ul>
       <p>Рассчитаю и озвучу стоимость до оплаты.</p>
+      <a href="#contact" class="btn btn-fill">Спланировать поездку</a>
     </div>
   </div>
 </section>
@@ -382,7 +389,6 @@ footer .wrap{padding-top:24px;padding-bottom:24px;font-size:14px;color:var(--mut
     <div class="row cols">
       <div style="flex:1 1 320px;min-width:0">
         <p>Думайте о сет-листе, а не о том, как добраться до отеля после шоу в час ночи. В одну поездку можно уместить несколько событий: в кейсе ниже их три.</p>
-        <a href="#contact" class="btn btn-fill">Спланировать поездку на концерт</a>
       </div>
       <ul style="flex:1 1 260px;min-width:0">
         <li>Перелёты под дату с запасом на задержки</li>
@@ -391,6 +397,7 @@ footer .wrap{padding-top:24px;padding-bottom:24px;font-size:14px;color:var(--mut
         <li>Программа на свободные дни</li>
       </ul>
     </div>
+    <a href="#contact" class="btn btn-fill">Спланировать поездку на концерт</a>
   </div>
 </section>
 
@@ -586,7 +593,7 @@ footer .wrap{padding-top:24px;padding-bottom:24px;font-size:14px;color:var(--mut
     <div class="lb-note" id="lb-note">Файл плана ещё не загружен. Положите скриншот в папку <code>img</code> — он появится здесь автоматически.</div>
     <div class="lb-cap">
       <b id="lb-cap-text"></b>
-      <a href="#" id="lb-open" target="_blank" rel="noopener">Открыть в новой вкладке</a>
+      <button type="button" class="lb-zoom" id="lb-zoom" hidden>Увеличить</button>
     </div>
   </div>
 </div>
@@ -613,7 +620,7 @@ footer .wrap{padding-top:24px;padding-bottom:24px;font-size:14px;color:var(--mut
     strip.addEventListener('touchcancel', resume, { passive: true });
   })();
 
-  // Кнопки планов: по клику открывается большая картинка
+  // Кнопки планов: по клику открывается большая картинка с возможностью увеличить
   (function () {
     var btns = document.querySelectorAll('.plan-btn');
     var lb = document.getElementById('lightbox');
@@ -621,9 +628,15 @@ footer .wrap{padding-top:24px;padding-bottom:24px;font-size:14px;color:var(--mut
     var lbImg = lb.querySelector('img');
     var lbNote = document.getElementById('lb-note');
     var lbCap = document.getElementById('lb-cap-text');
-    var lbOpen = document.getElementById('lb-open');
+    var lbZoom = document.getElementById('lb-zoom');
     var lbClose = lb.querySelector('.lb-close');
     var lastFocus = null;
+
+    function setZoom(on) {
+      lb.classList.toggle('zoomed', on);
+      lbZoom.textContent = on ? 'Вписать в экран' : 'Увеличить';
+      if (on) lb.scrollTo(0, 0);
+    }
 
     function openBox(btn) {
       var src = btn.getAttribute('data-full');
@@ -632,11 +645,11 @@ footer .wrap{padding-top:24px;padding-bottom:24px;font-size:14px;color:var(--mut
       lbCap.textContent = title;
       lbImg.style.display = '';
       lbNote.style.display = 'none';
-      lbOpen.style.display = '';
-      lbOpen.href = src;
+      lbZoom.hidden = false;
+      setZoom(false);
       lbImg.onerror = function () {
         lbImg.style.display = 'none';
-        lbOpen.style.display = 'none';
+        lbZoom.hidden = true;
         lbNote.style.display = 'block';
       };
       lbImg.src = src;
@@ -648,16 +661,23 @@ footer .wrap{padding-top:24px;padding-bottom:24px;font-size:14px;color:var(--mut
 
     function closeBox() {
       lb.classList.remove('open');
+      lb.classList.remove('zoomed');
       document.body.classList.remove('lb-open');
       lbImg.onerror = null;
       lbImg.removeAttribute('src');
       if (lastFocus) lastFocus.focus();
     }
 
+    function toggleZoom() {
+      setZoom(!lb.classList.contains('zoomed'));
+    }
+
     btns.forEach(function (btn) {
       btn.addEventListener('click', function () { openBox(btn); });
     });
 
+    lbZoom.addEventListener('click', toggleZoom);
+    lbImg.addEventListener('click', toggleZoom);
     lbClose.addEventListener('click', closeBox);
     lb.addEventListener('click', function (e) {
       if (e.target === lb || e.target.classList.contains('lightbox-inner')) closeBox();
