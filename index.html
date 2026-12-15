@@ -1,0 +1,672 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#4E3580">
+<title>Олеся Ягода · Планирование путешествий</title>
+<meta name="description" content="Планирование самостоятельных путешествий под ключ: билеты, маршрут, жильё и план по дням в одной таблице. Поездки вокруг концертов и фестивалей. Сопровождение во время поездки.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/literata@5/500.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/literata@5/600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/literata@5/500-italic.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/golos-text@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/golos-text@5/500.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/golos-text@5/600.css">
+<style>
+:root{
+  --accent:#4E3580;
+  --accent-dark:#3A2762;
+  --lilac:#C9B8E8;
+  --ink:#231B2E;
+  --text:#3A3145; --muted:#5E5669;
+  --line:#E3DCEC; --soft:#F3EFF9; --soft2:#FAF8FC;
+  --film:#241F29;
+  --display:'Literata',Georgia,serif;
+  --body:'Golos Text',system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+[id]{scroll-margin-top:80px}
+body{margin:0;font-family:var(--body);color:var(--ink);background:#fff;line-height:1.55;overflow-x:clip}
+h1,h2,h3,p,li,blockquote,td,summary{overflow-wrap:break-word;hyphens:auto}
+h1,h2,h3,summary{text-wrap:balance;hyphens:manual}
+@media (min-width:768px){h1,h2,h3,p,li,blockquote,td,summary{hyphens:manual}}
+.line{display:block}
+a{color:var(--accent)} a:hover{color:var(--accent-dark)}
+.wrap{max-width:1200px;margin:0 auto;padding-left:20px;padding-right:20px}
+.sec{padding-top:clamp(28px,5vw,40px);padding-bottom:clamp(28px,5vw,40px)}
+.label{font-family:var(--body);font-weight:600;font-size:12px;letter-spacing:.14em;color:var(--accent);margin-bottom:14px;text-transform:uppercase}
+.h2{font-family:var(--display);font-weight:600;font-size:clamp(26px,6.5vw,40px);line-height:1.18;letter-spacing:-.01em;margin:0 0 36px}
+.h3{font-family:var(--display);font-weight:600;font-size:21px;margin:0}
+.row{display:flex;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;min-height:50px;padding:0 26px;border-radius:10px;font-weight:600;font-size:16px;text-decoration:none;transition:background .15s,color .15s}
+.btn-fill{background:var(--accent);color:#fff} .btn-fill:hover{background:var(--accent-dark);color:#fff}
+.btn-line{border:1.5px solid var(--ink);color:var(--ink)} .btn-line:hover{background:var(--ink);color:#fff}
+
+/* цветные блоки — одна система: плашка внутри общей колонки */
+.panel{background:var(--soft);border:1px solid var(--line);border-radius:20px;padding:clamp(24px,4.5vw,44px)}
+.panel-dark{background:var(--ink);color:#fff;border-radius:20px;padding:clamp(24px,4.5vw,44px)}
+.panel-dark .label{color:var(--lilac)}
+@media (max-width:480px){
+  .panel,.panel-dark,.concert,.contact{padding:22px 18px}
+}
+
+header{border-bottom:1px solid var(--line);background:#fff;position:sticky;top:0;z-index:10}
+header .wrap{padding-top:14px;padding-bottom:14px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.logo{font-family:var(--display);font-weight:600;font-size:19px}
+header nav{display:flex;gap:22px;flex-wrap:wrap;align-items:center}
+header nav a{font-size:15px;text-decoration:none;color:var(--muted);font-weight:500}
+header nav a:hover{color:var(--ink)}
+header nav a.cta{color:var(--accent);font-weight:600}
+@media (max-width:640px){header nav a:not(.cta){display:none}}
+
+/* фотопленка */
+.filmstrip{background:var(--film);position:relative;overflow:hidden;display:flex;justify-content:center}
+.filmstrip::before,
+.filmstrip::after{
+  content:"";display:block;position:absolute;left:0;right:0;height:26px;z-index:1;
+  background-color:var(--film);
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='26'%3E%3Crect width='30' height='26' fill='%23241F29'/%3E%3Crect x='8' y='7' width='14' height='12' rx='5' fill='%23ffffff'/%3E%3C/svg%3E");
+  background-repeat:repeat-x;
+  background-size:30px 26px;
+  background-position:0 0;
+}
+.filmstrip::before{top:0}
+.filmstrip::after{bottom:0}
+.filmstrip-scroll{
+  padding:38px 20px;position:relative;z-index:2;
+  overflow-x:auto;scroll-behavior:smooth;
+  scrollbar-width:none;-ms-overflow-style:none;
+}
+.filmstrip-scroll::-webkit-scrollbar{display:none}
+.filmstrip-track{display:flex;gap:12px;align-items:center}
+.filmstrip-frame{
+  flex:0 0 auto;width:clamp(150px,22vw,210px);aspect-ratio:16/9;
+  border-radius:2px;overflow:hidden;background:#2E2833;
+  box-shadow:0 0 0 1px rgba(255,255,255,.08), 0 6px 18px rgba(0,0,0,.45);
+}
+.filmstrip-frame img{width:100%;height:100%;object-fit:cover;display:block}
+.filmstrip-frame.dup{display:none}
+
+/* телефон и узкие экраны: бегущая лента справа налево */
+@keyframes filmrun{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media (max-width:768px){
+  .filmstrip-scroll{width:100%;overflow:hidden;padding:38px 0}
+  .filmstrip-track{
+    gap:0;width:max-content;
+    animation:filmrun 40s linear infinite;
+    will-change:transform;
+  }
+  .filmstrip-frame{margin-right:12px}
+  .filmstrip-frame.dup{display:block}
+  .filmstrip.paused .filmstrip-track{animation-play-state:paused}
+}
+/* если в системе включено «уменьшить анимацию» — обычная лента, листается пальцем */
+@media (max-width:768px) and (prefers-reduced-motion:reduce){
+  .filmstrip-scroll{overflow-x:auto;padding:38px 20px}
+  .filmstrip-track{gap:12px;width:auto;animation:none;will-change:auto}
+  .filmstrip-frame{margin-right:0}
+  .filmstrip-frame.dup{display:none}
+}
+
+.hero{padding-top:clamp(28px,5vw,40px);padding-bottom:clamp(28px,5vw,40px)}
+.hero h1{font-family:var(--display);font-weight:600;font-size:clamp(32px,7.5vw,60px);line-height:1.1;letter-spacing:-.015em;margin:0 0 24px}
+.hero p.lead{font-size:clamp(17px,4.5vw,20px);color:var(--muted);margin:0 0 36px;max-width:1000px}
+.chips{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:32px;padding:0;list-style:none}
+.chips li{font-size:15px;color:var(--text);display:flex;gap:8px;align-items:center}
+.chips li::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--accent);flex:0 0 auto}
+
+.about{border-top:1px solid var(--line);padding-top:28px;gap:32px;align-items:center}
+.photo{flex:0 0 auto;width:clamp(120px,30vw,180px);aspect-ratio:1;border-radius:50%;background:var(--soft);border:1px dashed #A89BBE;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.photo img{width:100%;height:100%;object-fit:cover;display:block}
+.big{font-family:var(--display);font-weight:600;font-size:clamp(72px,18vw,100px);line-height:1;color:var(--accent)}
+.big-cap{font-weight:600;font-size:12px;letter-spacing:.14em;color:var(--muted);margin-top:10px;text-transform:uppercase}
+.traits{display:flex;flex-direction:column;gap:16px}
+.traits p{font-size:17px;color:var(--muted);margin:0;line-height:1.5}
+.traits strong{color:var(--ink);font-weight:600}
+
+/* карточки форматов: 4 общие строки (полоса, заголовок, описание, «для кого») */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(225px,100%),1fr));column-gap:20px;row-gap:0;margin-bottom:-20px}
+.card{
+  --p:28px;
+  grid-row:span 4;
+  display:grid;grid-template-rows:subgrid;row-gap:0;
+  min-width:0;margin-bottom:20px;
+  background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;
+  padding:0 var(--p) 26px;
+}
+.card .tag{
+  margin:0 calc(-1 * var(--p));padding:8px var(--p);
+  background:#E9E2F5;color:var(--accent);
+  font-weight:600;font-size:11px;line-height:1.3;letter-spacing:.12em;text-transform:uppercase;
+}
+.card h3{margin-top:18px;font-size:19px;line-height:1.2}
+.card p{font-size:15px;color:var(--muted);margin:10px 0 0}
+.card .for{font-size:14px;color:var(--text);margin-top:20px;padding-top:12px;border-top:1px solid var(--line)}
+.card.main{--p:27px;border:2px solid var(--accent);padding-bottom:25px}
+.card.main .tag{background:var(--accent);color:#fff}
+.card.main p{color:var(--text)}
+.card.dash{border:1px dashed #A89BBE;background:transparent}
+.card.dash .tag{background:rgba(168,155,190,.22);color:var(--muted)}
+
+.factors{margin-top:28px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:clamp(20px,4vw,32px)}
+.factors ul{margin:16px 0 0;padding-left:20px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:8px 40px;font-size:16px;color:var(--text)}
+.factors ul li{min-width:0;hyphens:manual}
+.factors ul li::marker{color:var(--accent)}
+.factors p{margin:18px 0 0;font-size:16px;color:var(--ink);font-weight:500;hyphens:manual}
+
+.promise{margin:28px 0 0;padding:4px 0 4px 20px;border-left:3px solid var(--accent);font-size:clamp(17px,4vw,19px);color:var(--ink);max-width:100%;hyphens:auto;overflow-wrap:break-word}
+
+.concert{background:var(--soft);border:1px solid var(--line);border-radius:20px;padding:clamp(24px,4.5vw,44px)}
+.concert h2{font-family:var(--display);font-weight:600;font-size:clamp(24px,6vw,34px);line-height:1.2;margin:0 0 28px}
+.concert .cols{gap:16px 48px;align-items:flex-start}
+.concert p{color:var(--text);margin:0;font-size:17px}
+.concert ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px;font-size:16px;color:var(--text)}
+.concert ul li::marker{color:var(--accent)}
+.concert .btn{margin-top:22px}
+
+/* что вы получаете */
+.sub{font-size:clamp(16px,4vw,18px);color:var(--muted);margin:-16px 0 28px;max-width:none;text-wrap:pretty;hyphens:manual}
+.gains{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr));gap:16px}
+.gain{background:var(--soft2);border:1px solid var(--line);border-radius:16px;padding:22px 24px;min-width:0}
+.gain h3{font-family:var(--display);font-weight:600;font-size:18px;line-height:1.2;margin:0 0 8px}
+.gain p{font-size:15px;color:var(--muted);margin:0;line-height:1.5}
+.gains-note{margin:20px 0 0;padding:18px 22px;border:1px dashed #A89BBE;border-radius:14px;font-size:16px;color:var(--text);background:#fff;line-height:1.55}
+.gains-note b{color:var(--ink);font-weight:600}
+
+/* кнопки планов */
+.plans-block{margin-top:44px}
+.plan-h{font-family:var(--display);font-weight:600;font-size:clamp(20px,4.5vw,24px);margin:0 0 6px}
+.plan-sub{font-size:15px;color:var(--muted);margin:0 0 20px}
+.plans{display:flex;flex-wrap:wrap;gap:12px}
+.plan-btn{
+  flex:0 0 auto;width:clamp(140px,42vw,210px);aspect-ratio:16/9;
+  display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;
+  padding:12px 14px;margin:0;border:0;border-radius:6px;
+  background:var(--ink);color:#fff;cursor:pointer;text-align:left;
+  font-family:inherit;
+  box-shadow:0 0 0 1px rgba(255,255,255,.08), 0 4px 12px rgba(35,27,46,.2);
+  transition:background .15s, transform .15s;
+}
+.plan-btn:hover{background:var(--accent)}
+.plan-btn:active{transform:scale(.98)}
+.plan-btn:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.plan-btn .k{font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--lilac);display:flex;align-items:center;gap:6px}
+.plan-btn .k::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--lilac)}
+.plan-btn .t{font-family:var(--display);font-weight:600;font-size:16px;line-height:1.2}
+
+/* просмотр большой картинки */
+.lightbox{position:fixed;inset:0;z-index:50;background:rgba(18,14,24,.94);display:none;overflow:auto;padding:16px;-webkit-overflow-scrolling:touch}
+.lightbox.open{display:block}
+.lightbox-inner{max-width:1100px;margin:0 auto;padding:48px 0 44px;display:flex;flex-direction:column;gap:14px}
+.lightbox img{display:block;width:100%;height:auto;border-radius:8px;background:#fff}
+.lightbox .lb-cap{color:#fff;font-size:14px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
+.lightbox .lb-cap b{font-weight:600;font-size:15px}
+.lightbox .lb-cap a{color:var(--lilac);text-decoration:none}
+.lightbox .lb-cap a:hover{text-decoration:underline}
+.lightbox .lb-note{display:none;color:#D5CCDE;font-size:14px;line-height:1.6;border:1px dashed #6B5E7A;border-radius:12px;padding:28px 20px;text-align:center}
+.lightbox .lb-close{
+  position:fixed;top:14px;right:14px;width:44px;height:44px;border-radius:50%;
+  border:0;background:rgba(255,255,255,.14);color:#fff;font-size:24px;line-height:1;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;padding:0;
+}
+.lightbox .lb-close:hover{background:rgba(255,255,255,.3)}
+body.lb-open{overflow:hidden}
+
+.stats{gap:16px;margin-bottom:40px}
+.stat{flex:1 1 130px;min-width:0;background:var(--soft);border-radius:14px;padding:24px 26px;text-align:center}
+.stat b{display:block;font-family:var(--display);font-weight:600;font-size:46px;color:var(--accent);line-height:1.2}
+.stat span{font-size:15px;color:var(--muted);margin-top:6px}
+.route{gap:4px 8px;align-items:center;margin-bottom:48px;display:flex;flex-wrap:wrap;justify-content:center}
+.pill{font-size:13px;font-weight:500;padding:6px 12px;border-radius:999px;background:#fff;border:1px solid #D5CBE2;white-space:nowrap;flex:0 0 auto}
+.pill.end{background:var(--ink);color:#fff;border-color:var(--ink);font-size:12px}
+.arr{color:#A89BBE;font-size:14px;flex:0 0 auto}
+.box{flex:1 1 260px;min-width:0;background:var(--soft);border-radius:16px;padding:clamp(24px,5vw,32px)}
+.box h3{font-family:var(--display);font-weight:600;font-size:22px;margin:0 0 14px}
+.box p,.box li{font-size:16px;color:var(--text)}
+.box ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
+.case-link{margin:0 0 8px;font-size:16px;font-weight:600}
+.case-link a{text-decoration:none}
+.case-link a:hover{text-decoration:underline}
+
+.review{margin:36px 0 0;border-radius:16px;background:var(--soft);padding:clamp(24px,5vw,32px)}
+.review .label{margin-bottom:14px}
+.review blockquote{margin:0 0 16px;font-family:var(--body);font-style:normal;font-weight:400;font-size:17px;line-height:1.6;color:var(--text)}
+.review figcaption{font-size:15px;color:var(--muted)}
+
+.steps{gap:28px}
+.step{flex:1 1 220px}
+.step .n{font-family:var(--display);font-style:italic;font-size:28px;color:var(--lilac);margin-bottom:8px;line-height:1}
+.step h3{font-family:var(--display);font-weight:600;font-size:20px;margin:0 0 8px}
+.step p{font-size:15px;color:#D5CCDE;margin:0;line-height:1.5}
+.timing{margin-top:44px;padding-top:28px;border-top:1px solid #3A3046;color:#D5CCDE;font-size:16px}
+.timing b{color:#fff}
+
+.faq{max-width:860px}
+details{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;list-style:none;padding:20px 40px 20px 0;font-family:var(--display);font-weight:600;font-size:18px;position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:4px;top:15px;font-family:var(--body);font-size:26px;color:var(--accent);transition:transform .2s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{margin:0 0 20px;color:var(--text);font-size:16px}
+
+.contact{border-radius:20px;background:var(--accent);color:#fff;padding:clamp(24px,4.5vw,44px);display:flex;flex-direction:column;gap:24px}
+.contact h2{font-family:var(--display);font-weight:600;font-size:clamp(26px,6.5vw,38px);line-height:1.18;margin:0;max-width:760px}
+.contact p{font-size:18px;margin:0;max-width:640px;color:#EAE3F5}
+.contact .btn-w{background:#fff;color:var(--accent-dark)}
+.contact .btn-w:hover{background:var(--soft);color:var(--accent-dark)}
+footer{border-top:1px solid var(--line)}
+footer .wrap{padding-top:24px;padding-bottom:24px;font-size:14px;color:var(--muted);display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="logo">Олеся Ягода · путешествия</div>
+    <nav>
+      <a href="#formats">Форматы</a>
+      <a href="#concerts">Концерты</a>
+      <a href="#delivery">Что получаете</a>
+      <a href="#case">Кейс</a>
+      <a href="#faq">Вопросы</a>
+      <a href="#contact" class="cta">Обсудить поездку</a>
+    </nav>
+  </div>
+</header>
+
+<!-- Фотопленка: на телефоне бегущая лента, на компьютере статичная -->
+<div class="filmstrip" id="filmstrip">
+  <div class="filmstrip-scroll">
+    <div class="filmstrip-track">
+      <div class="filmstrip-frame"><img src="img/travel-1.jpg" alt="Путешествие 1"></div>
+      <div class="filmstrip-frame"><img src="img/travel-2.jpg" alt="Путешествие 2"></div>
+      <div class="filmstrip-frame"><img src="img/travel-3.jpg" alt="Путешествие 3"></div>
+      <div class="filmstrip-frame"><img src="img/travel-4.jpg" alt="Путешествие 4"></div>
+      <div class="filmstrip-frame"><img src="img/travel-5.jpg" alt="Путешествие 5"></div>
+      <!-- копии для бесшовной петли на телефоне -->
+      <div class="filmstrip-frame dup" aria-hidden="true"><img src="img/travel-1.jpg" alt=""></div>
+      <div class="filmstrip-frame dup" aria-hidden="true"><img src="img/travel-2.jpg" alt=""></div>
+      <div class="filmstrip-frame dup" aria-hidden="true"><img src="img/travel-3.jpg" alt=""></div>
+      <div class="filmstrip-frame dup" aria-hidden="true"><img src="img/travel-4.jpg" alt=""></div>
+      <div class="filmstrip-frame dup" aria-hidden="true"><img src="img/travel-5.jpg" alt=""></div>
+    </div>
+  </div>
+</div>
+
+<main>
+<section class="wrap hero" id="top">
+  <div class="label">Планирование самостоятельных путешествий</div>
+  <h1><span class="line">Вы выбираете, куда поехать.</span> <span class="line">Всё остальное спланирую я</span></h1>
+  <p class="lead">Билеты, маршрут между городами, жильё, всё, что нужно купить заранее, и план на каждый день. По России и зарубежью. А во время поездки я на связи.</p>
+  <div class="row" style="gap:12px">
+    <a href="#formats" class="btn btn-fill">Выбрать формат</a>
+    <a href="#case" class="btn btn-line">Посмотреть кейс</a>
+  </div>
+  <ul class="chips">
+    <li>От вас — рассказать о поездке и купить всё по готовым ссылкам</li>
+    <li>Без наценок: бронируете напрямую</li>
+    <li>Поездки вокруг концертов и фестивалей</li>
+  </ul>
+</section>
+
+<section class="wrap" style="padding-top:0;padding-bottom:clamp(28px,5vw,40px)">
+  <div class="row about">
+    <div class="photo">
+      <img src="img/olesya-barcelona.jpg" alt="Олеся">
+    </div>
+    <div style="flex:0 0 auto">
+      <div class="big">39</div>
+      <div class="big-cap">стран за плечами</div>
+    </div>
+    <div style="flex:1 1 300px;min-width:0">
+      <div class="traits">
+        <p><strong>Большинство поездок спланировала сама.</strong> Знаю на собственном опыте, где на маршруте теряются время и деньги и что стоит купить заранее.</p>
+        <p><strong>7 лет в профессиональном волейболе.</strong> Поездки были частью рабочего процесса: перелёты, переезды, гостиницы и расписание матчей, где сдвиг на час ломает весь день.</p>
+        <p><strong>Организую мероприятия, вплоть до международных.</strong> Тайминги, запасные планы и подготовка — моя профессия, а не хобби.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="formats" class="wrap sec" style="padding-bottom:clamp(16px,2.5vw,20px)">
+  <div class="panel">
+    <div class="label">Форматы</div>
+    <h2 class="h2">Выберите, какую часть подготовки я возьму на себя</h2>
+    <p class="promise" style="margin-top:0;margin-bottom:28px">Каждый маршрут я собираю так, будто еду сама: проверяю пересадки, часы работы, отзывы об отелях и то, как добраться ночью.</p>
+    <div class="cards">
+      <div class="card">
+        <div class="tag">Разовый созвон</div>
+        <h3 class="h3">Консультация</h3>
+        <p>Хотите спланировать сами, но тонете в информации? На созвоне разберём идею поездки: направления, сроки, бюджет, порядок городов. После — список решений и полезных ссылок, дальше справитесь сами.</p>
+        <p class="for">Для тех, у кого есть время, но нет системы</p>
+      </div>
+      <div class="card">
+        <div class="tag">Под ключ</div>
+        <h3 class="h3">Короткая поездка</h3>
+        <p>Один-два города на 5–7 дней: билеты, жильё, план по дням и всё, что стоит купить заранее. Тот же план, что и в сложном маршруте, только короче.</p>
+        <p class="for">Для отпуска на неделю</p>
+      </div>
+      <div class="card main">
+        <div class="tag">Под ключ</div>
+        <h3 class="h3">Сложный маршрут</h3>
+        <p>Несколько городов или стран: перелёты, логистика между городами, жильё, тайминг каждого дня и рекомендации в одной таблице.</p>
+        <p class="for">Как в кейсе ниже — для тех, у кого совсем нет времени разбираться</p>
+      </div>
+      <div class="card dash">
+        <div class="tag">К любому формату</div>
+        <h3 class="h3">Сопровождение</h3>
+        <p>Я на связи в мессенджере во время поездки: помогу поменять планы, решить вопрос с поездом или жильём, подскажу, куда сходить.</p>
+        <p class="for">Для тех, кому спокойнее, когда есть с кем посоветоваться в пути</p>
+      </div>
+    </div>
+
+    <div class="factors">
+      <h3 class="h3">От чего зависит стоимость</h3>
+      <ul>
+        <li>Сколько дней и городов в поездке</li>
+        <li>Сколько стран, переездов и пересадок</li>
+        <li>Есть ли концерты и события, привязанные к датам</li>
+        <li>Сколько человек едет и какие у них пожелания</li>
+        <li>Нужно ли сопровождение во время поездки</li>
+      </ul>
+      <p>Рассчитаю и озвучу стоимость до оплаты.</p>
+    </div>
+  </div>
+</section>
+
+<section id="concerts" class="wrap sec" style="padding-top:clamp(16px,2.5vw,20px);padding-bottom:0">
+  <div class="concert">
+    <div class="label">Под событие</div>
+    <h2><span class="line">Купили билет на концерт в другом городе или стране?</span> <span class="line">Соберу поездку вокруг него</span></h2>
+    <div class="row cols">
+      <div style="flex:1 1 320px;min-width:0">
+        <p>Думайте о сет-листе, а не о том, как добраться до отеля после шоу в час ночи. В одну поездку можно уместить несколько событий: в кейсе ниже их три.</p>
+        <a href="#contact" class="btn btn-fill">Спланировать поездку на концерт</a>
+      </div>
+      <ul style="flex:1 1 260px;min-width:0">
+        <li>Перелёты под дату с запасом на задержки</li>
+        <li>Жильё рядом с площадкой или с удобной дорогой до неё</li>
+        <li>Маршрут до площадки и обратно ночью</li>
+        <li>Программа на свободные дни</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="delivery" class="wrap sec">
+  <div class="label">Результат</div>
+  <h2 class="h2">Что вы получаете в поездке под ключ</h2>
+  <p class="sub"><span class="line">На выходе — не список мест и не вдохновляющая подборка, а документ, по которому можно ехать.</span> <span class="line">Состав одинаковый для короткой поездки и для сложного маршрута.</span></p>
+
+  <div class="gains">
+    <div class="gain">
+      <h3>Маршрут и логистика</h3>
+      <p>Порядок городов, все переезды, время в пути и где вы ночуете между ними. Без лишних возвращений назад.</p>
+    </div>
+    <div class="gain">
+      <h3>Билеты и жильё</h3>
+      <p>Подобранные варианты с прямыми ссылками. Бронируете сами: деньги идут напрямую перевозчикам и отелям, без наценок.</p>
+    </div>
+    <div class="gain">
+      <h3>План по дням</h3>
+      <p>Таблица с каждым днём поездки: дата, город, переезд, транспорт на месте, что запланировано и на что обратить внимание.</p>
+    </div>
+    <div class="gain">
+      <h3>Транспорт на месте</h3>
+      <p>Какой проездной брать, как добраться из аэропорта до жилья и как уехать с площадки ночью.</p>
+    </div>
+    <div class="gain">
+      <h3>Что купить заранее</h3>
+      <p>Список с дедлайнами: музеи, поезда, концерты. И то, что спокойно покупается на месте, чтобы не переплатить.</p>
+    </div>
+    <div class="gain">
+      <h3>Запасные варианты</h3>
+      <p>Что делать, если поезд отменили или рейс задержали, — чтобы решение не пришлось искать в спешке.</p>
+    </div>
+    <div class="gain">
+      <h3>Всё, что важно знать заранее</h3>
+      <p>Виза, правила въезда, медицина и страховка, погода, чем платить и как быть на связи и другие важные нюансы.</p>
+    </div>
+    <div class="gain">
+      <h3>Сопровождение</h3>
+      <p>Если выбрали этот формат — я на связи в мессенджере всю поездку и помогаю, когда что-то идёт не по плану.</p>
+    </div>
+  </div>
+
+  <p class="gains-note"><b>А если берёте консультацию,</b> то на выходе — разбор идеи поездки, порядок городов, полезные советы и ссылки.</p>
+
+  <div class="plans-block" id="plans">
+    <h3 class="plan-h">Как выглядит план</h3>
+    <p class="plan-sub">Полный план — это таблица со всеми днями поездки. Нажмите на кнопку, чтобы открыть пример.</p>
+    <div class="plans">
+      <button type="button" class="plan-btn" data-full="img/plan-europe.jpg" data-title="3 недели в Европе (Кейс)">
+        <span class="k">План</span>
+        <span class="t">3 недели в Европе (Кейс)</span>
+      </button>
+      <button type="button" class="plan-btn" data-full="img/plan-laos.jpg" data-title="Лаос + Камбоджа">
+        <span class="k">План</span>
+        <span class="t">Лаос + Камбоджа</span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<section id="case" class="wrap sec">
+  <div class="label">Кейс</div>
+  <h2 class="h2">Три недели по Европе с вылетом из Казани</h2>
+
+  <div class="row stats">
+    <div class="stat"><b>20</b><span>дней в пути</span></div>
+    <div class="stat"><b>8</b><span>городов</span></div>
+    <div class="stat"><b>4</b><span>страны</span></div>
+    <div class="stat"><b>3</b><span>концерта по пути</span></div>
+  </div>
+
+  <div class="label" style="color:var(--muted)">Маршрут</div>
+  <div class="route">
+    <span class="pill end">Казань</span><span class="arr" aria-hidden="true">→</span>
+    <span class="pill">Валенсия</span><span class="arr" aria-hidden="true">→</span>
+    <span class="pill">Амстердам</span><span class="arr" aria-hidden="true">→</span>
+    <span class="pill">Пиза</span><span class="arr" aria-hidden="true">→</span>
+    <span class="pill">Флоренция</span><span class="arr" aria-hidden="true">→</span>
+    <span class="pill">Венеция · на день</span><span class="arr" aria-hidden="true">→</span>
+    <span class="pill">Рим</span><span class="arr" aria-hidden="true">→</span>
+    <span class="pill">Мадрид</span><span class="arr" aria-hidden="true">→</span>
+    <span class="pill">Порту</span><span class="arr" aria-hidden="true">→</span>
+    <span class="pill end">Казань</span>
+  </div>
+
+  <div class="row" style="gap:24px;margin-bottom:24px">
+    <div class="box">
+      <h3>Задача</h3>
+      <p style="margin:0">Увидеть восемь городов в четырёх странах за одну поездку с вылетом из Казани и успеть на три концерта в Амстердаме и Мадриде. При этом у путешественника почти не было времени разбираться в билетах, переездах и жилье.</p>
+    </div>
+    <div class="box" style="flex:1.4 1 260px">
+      <h3>Что я сделала</h3>
+      <ul>
+        <li>Подобрала перелёты туда и обратно</li>
+        <li>Выстроила маршрут и логистику между городами</li>
+        <li>Нашла билеты на переезды и жильё в каждом городе</li>
+        <li>Выяснила, на что билеты нужно покупать заранее, а что можно купить в день посещения</li>
+        <li>Расписала транспорт в каждом городе: какие проездные взять и как добраться из аэропорта до жилья</li>
+        <li>Нашла дни бесплатного входа в музеи и выстроила программу вокруг концертов</li>
+        <li>Собрала таблицу: каждый день, каждое передвижение и рекомендации</li>
+        <li>Была на связи на протяжении всей поездки</li>
+      </ul>
+      <p style="font-size:14px;color:var(--muted);margin:16px 0 0">Все покупки путешественник делал сам по подготовленным ссылкам.</p>
+    </div>
+  </div>
+
+  <p class="case-link"><a href="#plans">Посмотреть, как выглядит план этой поездки →</a></p>
+
+  <figure class="review">
+    <div class="label">Отзыв после поездки</div>
+    <blockquote>Планировать три недели в Европе было физически некогда — у меня был только билет на концерт в Амстердаме и примерный список стран, куда я хотел поехать. И минимум свободного времени. Олеся мне подготовила маршрут, где каждый город стоит на своём месте, и во всех расписан транспорт, жильё и то, что нужно купить заранее. И самое важное, в этом маршруте был баланс между отдыхом и новыми местами. Получил от поездки удовольствие на 100%.</blockquote>
+    <figcaption>Айдар, Казань · Европа за 3 недели</figcaption>
+  </figure>
+</section>
+
+<section class="wrap sec" style="padding-top:clamp(16px,2.5vw,20px)">
+  <div class="panel-dark">
+    <div class="label">Как мы работаем</div>
+    <h2 class="h2" style="margin-bottom:40px">Четыре шага до поездки без суеты</h2>
+    <div class="row steps">
+      <div class="step"><div class="n">01</div><h3>Знакомство</h3><p>Рассказываете, куда, когда и с кем хотите поехать. Я спрашиваю о темпе, бюджете и интересах.</p></div>
+      <div class="step"><div class="n">02</div><h3>Черновик маршрута</h3><p>Предлагаю порядок городов и логистику, а потом вместе решаем, что поменять.</p></div>
+      <div class="step"><div class="n">03</div><h3>Детальный план</h3><p>Таблица по дням со ссылками на билеты и жильё. Бронируете вы сами, деньги идут напрямую перевозчикам и отелям.</p></div>
+      <div class="step"><div class="n">04</div><h3>В поездке</h3><p>Если выбрали сопровождение, я на связи и помогаю, когда что-то идёт не по плану.</p></div>
+    </div>
+    <p class="timing"><b>Сроки:</b> черновик маршрута — за 2–3 дня, полный план — индивидуально.</p>
+  </div>
+</section>
+
+<section id="faq" class="wrap sec">
+  <div class="label">Вопросы</div>
+  <h2 class="h2">Что обычно спрашивают</h2>
+  <div class="faq">
+    <details>
+      <summary>Почему не составить маршрут с нейросетью или по блогам?</summary>
+      <p>Нейросеть и блоги дают список мест, но не проверяют, подходят ли часы работы под маршрут, успеваете ли вы на поезд и на что билеты заканчиваются за месяц. Я проверяю каждую связку, знаю, где теряется время, и отвечаю за план, а не просто за подборку.</p>
+    </details>
+    <details>
+      <summary>Сколько это стоит?</summary>
+      <p>Стоимость зависит от длительности и сложности маршрута: поездка в Стамбул на 5 дней и три недели по нескольким странам — разный объём работы. Расскажите о поездке, и я рассчитаю и озвучу стоимость до оплаты.</p>
+    </details>
+    <details>
+      <summary>Вы бронируете билеты и жильё за меня?</summary>
+      <p>Нет. Я подбираю варианты и даю прямые ссылки, а покупаете вы сами. Так деньги идут напрямую перевозчикам и отелям, без посредников и наценок.</p>
+    </details>
+    <details>
+      <summary>Помогаете с визой?</summary>
+      <p>Подскажу, нужна ли виза. Подготовка документов, оформление и запись в визовый центр — на вашей стороне.</p>
+    </details>
+    <details>
+      <summary>Как проходит оплата?</summary>
+      <p>Предоплата 50% после знакомства и расчета стоимости, остальное — когда получите готовый план. Я работаю как самозанятая и отправляю чек.</p>
+    </details>
+    <details>
+      <summary>А если в поездке что-то пойдёт не так?</summary>
+      <p>С сопровождением я на связи в мессенджере: помогу перестроить план, найти другой поезд или жильё. Без сопровождения в таблице уже будут запасные варианты для ключевых переездов.</p>
+    </details>
+    <details>
+      <summary>Планируете поездки для семей с детьми и компаний?</summary>
+      <p>Да. Учту темп, возраст детей и интересы каждого — расскажите о составе на знакомстве.</p>
+    </details>
+    <details>
+      <summary>Планируете поездки по России?</summary>
+      <p>Да, помогу спланировать поездки по России и зарубежью.</p>
+    </details>
+  </div>
+</section>
+
+<section id="contact" class="wrap" style="padding-bottom:clamp(28px,5vw,40px)">
+  <div class="contact">
+    <h2>Расскажите, куда хотите поехать</h2>
+    <p>Напишите направление и примерные даты — отвечу, предложу подходящий формат и назову стоимость.</p>
+    <div class="row" style="gap:12px">
+      <a href="https://t.me/olesya_yagoda" target="_blank" rel="noopener" class="btn btn-w">Telegram</a>
+      <a href="https://wa.me/79655300056" target="_blank" rel="noopener" class="btn btn-w">WhatsApp</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Олеся Ягода · Планирование путешествий</span>
+  </div>
+</footer>
+
+<!-- Просмотр плана в большом размере -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Просмотр плана поездки">
+  <button type="button" class="lb-close" aria-label="Закрыть">×</button>
+  <div class="lightbox-inner">
+    <img src="" alt="">
+    <div class="lb-note" id="lb-note">Файл плана ещё не загружен. Положите скриншот в папку <code>img</code> — он появится здесь автоматически.</div>
+    <div class="lb-cap">
+      <b id="lb-cap-text"></b>
+      <a href="#" id="lb-open" target="_blank" rel="noopener">Открыть в новой вкладке</a>
+    </div>
+  </div>
+</div>
+
+<script>
+  document.querySelectorAll('a[href^="#"]').forEach(function (link) {
+    link.addEventListener('click', function (e) {
+      e.preventDefault();
+      var id = link.getAttribute('href').slice(1);
+      if (!id) return;
+      var target = document.getElementById(id);
+      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+
+  // Пауза бегущей ленты на телефоне, пока палец на ней
+  (function () {
+    var strip = document.getElementById('filmstrip');
+    if (!strip) return;
+    function pause() { strip.classList.add('paused'); }
+    function resume() { strip.classList.remove('paused'); }
+    strip.addEventListener('touchstart', pause, { passive: true });
+    strip.addEventListener('touchend', resume, { passive: true });
+    strip.addEventListener('touchcancel', resume, { passive: true });
+  })();
+
+  // Кнопки планов: по клику открывается большая картинка
+  (function () {
+    var btns = document.querySelectorAll('.plan-btn');
+    var lb = document.getElementById('lightbox');
+    if (!lb) return;
+    var lbImg = lb.querySelector('img');
+    var lbNote = document.getElementById('lb-note');
+    var lbCap = document.getElementById('lb-cap-text');
+    var lbOpen = document.getElementById('lb-open');
+    var lbClose = lb.querySelector('.lb-close');
+    var lastFocus = null;
+
+    function openBox(btn) {
+      var src = btn.getAttribute('data-full');
+      var title = btn.getAttribute('data-title') || '';
+      lastFocus = btn;
+      lbCap.textContent = title;
+      lbImg.style.display = '';
+      lbNote.style.display = 'none';
+      lbOpen.style.display = '';
+      lbOpen.href = src;
+      lbImg.onerror = function () {
+        lbImg.style.display = 'none';
+        lbOpen.style.display = 'none';
+        lbNote.style.display = 'block';
+      };
+      lbImg.src = src;
+      lbImg.alt = title;
+      lb.classList.add('open');
+      document.body.classList.add('lb-open');
+      lbClose.focus();
+    }
+
+    function closeBox() {
+      lb.classList.remove('open');
+      document.body.classList.remove('lb-open');
+      lbImg.onerror = null;
+      lbImg.removeAttribute('src');
+      if (lastFocus) lastFocus.focus();
+    }
+
+    btns.forEach(function (btn) {
+      btn.addEventListener('click', function () { openBox(btn); });
+    });
+
+    lbClose.addEventListener('click', closeBox);
+    lb.addEventListener('click', function (e) {
+      if (e.target === lb || e.target.classList.contains('lightbox-inner')) closeBox();
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && lb.classList.contains('open')) closeBox();
+    });
+  })();
+</script>
+
+</body>
+</html>
