@@ -85,25 +85,25 @@ header nav a:hover{color:var(--ink)}
 /* кнопка в шапке: заливка + пульсирующее кольцо */
 header a.cta{
   color:#fff;font-weight:600;text-decoration:none;
-  background:var(--accent);
+  background:#7A263A;
   padding:11px 22px;
   border-radius:999px;
   display:inline-flex;align-items:center;justify-content:center;
   position:relative;
-  box-shadow:0 4px 14px rgba(78,53,128,.28);
+  box-shadow:0 4px 14px rgba(122,38,58,.28);
   transition:background .18s, box-shadow .18s, transform .18s;
 }
 header a.cta:hover,
 header a.cta:focus-visible{
-  background:var(--accent-dark);color:#fff;
+  background:#61202F;color:#fff;
   transform:translateY(-1px);
-  box-shadow:0 6px 20px rgba(78,53,128,.42);
+  box-shadow:0 6px 20px rgba(122,38,58,.38);
 }
 header a.cta:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 /* кольцо на transform/opacity — не вызывает перерисовку страницы */
 header a.cta::after{
   content:"";position:absolute;inset:0;border-radius:inherit;
-  border:1.5px solid rgba(78,53,128,.5);
+  border:1.5px solid rgba(122,38,58,.5);
   opacity:0;transform:scale(1);
   animation:ctaRing 3s ease-out infinite;
   pointer-events:none;
