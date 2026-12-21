@@ -12,6 +12,7 @@
 <meta property="og:title" content="Олеся Ягода — планирование путешествий">
 <meta property="og:description" content="Планирование самостоятельных путешествий: маршруты, билеты, жильё и поездки вокруг концертов и фестивалей.">
 <meta property="og:url" content="https://olesya-travel.github.io/">
+<link rel="canonical" href="https://olesya-travel.github.io/">
 <meta property="og:image" content="https://olesya-travel.github.io/img/og-travel-cover.webp">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -25,11 +26,11 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
 <link rel="preload" as="image" href="img/travel-1.webp" fetchpriority="high">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/literata@5/600.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/literata@5/500-italic.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/golos-text@5/400.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/golos-text@5/500.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/golos-text@5/600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/literata@5.3.1/600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/literata@5.3.1/500-italic.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/golos-text@5.3.1/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/golos-text@5.3.1/500.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/golos-text@5.3.1/600.css">
 <style>
 :root{
   --accent:#4E3580;
@@ -46,6 +47,7 @@
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 html{scroll-behavior:smooth}
 [id]{scroll-margin-top:80px}
+@media (max-width:960px){[id]{scroll-margin-top:112px}}
 body{margin:0;font-family:var(--body);color:var(--ink);background:#fff;line-height:1.55;overflow-x:clip}
 h1,h2,h3,h4,p,li,blockquote,td,summary{overflow-wrap:break-word;hyphens:auto}
 h1,h2,h3,h4,summary{text-wrap:balance;hyphens:manual}
@@ -61,6 +63,7 @@ a{color:var(--accent)} a:hover{color:var(--accent-dark)}
 .btn{display:inline-flex;align-items:center;min-height:50px;padding:0 26px;border-radius:10px;font-weight:600;font-size:16px;text-decoration:none;transition:background .15s,color .15s}
 .btn-fill{background:var(--accent);color:#fff} .btn-fill:hover{background:var(--accent-dark);color:#fff}
 .btn-line{border:1.5px solid var(--ink);color:var(--ink)} .btn-line:hover{background:var(--ink);color:#fff}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid currentColor;outline-offset:3px}
 
 /* цветные блоки — одна система: плашка внутри общей колонки */
 .panel{background:var(--soft);border:1px solid var(--line);border-radius:20px;padding:clamp(24px,4.5vw,44px)}
@@ -77,10 +80,11 @@ header nav{display:flex;gap:22px;flex-wrap:wrap;align-items:center}
 header nav a{font-size:15px;text-decoration:none;color:var(--muted);font-weight:500}
 header nav a:hover{color:var(--ink)}
 .mobile-menu-toggle{display:none}
+.header-actions{display:flex;align-items:center;gap:10px;flex:0 0 auto}
 
 /* кнопка в шапке: заливка + пульсирующее кольцо */
 header a.cta{
-  color:#fff;font-weight:600;
+  color:#fff;font-weight:600;text-decoration:none;
   background:var(--accent);
   padding:11px 22px;
   border-radius:999px;
@@ -110,21 +114,22 @@ header a.cta::after{
   60%,100%{opacity:0;transform:scale(1.22)}
 }
 @media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
   header a.cta::after{animation:none}
   header a.cta:hover,
   header a.cta:focus-visible{transform:none}
 }
-@media (max-width:640px){
-  header .wrap{position:relative;flex-wrap:nowrap;gap:10px;padding-top:12px;padding-bottom:12px}
-  .logo{display:flex;flex-direction:column;align-items:flex-start;gap:1px;min-width:0;flex:1 1 auto;font-size:18px;line-height:1.15;white-space:nowrap}
-  .logo small{font-family:var(--body);font-size:13px;font-weight:500;line-height:1.2;color:var(--muted)}
-  .header-actions{display:flex;align-items:center;justify-content:flex-end;gap:8px;flex:0 0 auto}
-  header a.cta{font-size:12px;padding:9px 12px;min-height:42px;text-decoration:none}
-  .mobile-menu-toggle{width:42px;height:42px;flex:0 0 42px}
+@media (max-width:960px){
+  header .wrap{position:relative;flex-wrap:wrap;gap:8px;padding-top:12px;padding-bottom:12px}
+  .logo{display:flex;flex-direction:column;align-items:flex-start;gap:1px;width:100%;min-width:0;font-size:18px;line-height:1.15;white-space:nowrap}
+  .logo small{display:block;width:100%;text-align:center;font-family:var(--body);font-size:13px;font-weight:500;line-height:1.2;color:var(--muted)}
+  .header-actions{display:flex;align-items:center;justify-content:space-between;gap:22px;width:100%}
+  header a.cta{font-size:13px;padding:9px 14px;min-height:42px;text-decoration:none}
+  header a.cta::after{animation:none}
   .mobile-menu-toggle{
     display:inline-flex;flex-direction:column;justify-content:center;gap:5px;
-    width:44px;height:44px;padding:10px;border:1px solid var(--line);
-    border-radius:10px;background:#fff;color:var(--accent);cursor:pointer;
+    width:44px;height:44px;flex:0 0 44px;padding:10px;
+    border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--accent);cursor:pointer;
   }
   .mobile-menu-toggle span{display:block;width:22px;height:2px;border-radius:2px;background:currentColor;transition:transform .18s,opacity .18s}
   .mobile-menu-toggle[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
@@ -419,14 +424,14 @@ footer .wrap{padding-top:24px;padding-bottom:24px;font-size:14px;color:var(--mut
 </header>
 
 <!-- Фотопленка: на телефоне бегущая лента, на компьютере статичная -->
-<div class="filmstrip" id="filmstrip">
+<div class="filmstrip" id="filmstrip" aria-hidden="true">
   <div class="filmstrip-scroll">
     <div class="filmstrip-track">
-      <div class="filmstrip-frame"><img src="img/travel-1.webp" alt="Путешествие 1" width="480" height="270" decoding="async" fetchpriority="high"></div>
-      <div class="filmstrip-frame"><img src="img/travel-2.webp" alt="Путешествие 2" width="480" height="270" loading="lazy" decoding="async"></div>
-      <div class="filmstrip-frame"><img src="img/travel-3.webp" alt="Путешествие 3" width="480" height="270" loading="lazy" decoding="async"></div>
-      <div class="filmstrip-frame"><img src="img/travel-4.webp" alt="Путешествие 4" width="480" height="270" loading="lazy" decoding="async"></div>
-      <div class="filmstrip-frame"><img src="img/travel-5.webp" alt="Путешествие 5" width="480" height="270" loading="lazy" decoding="async"></div>
+      <div class="filmstrip-frame"><img src="img/travel-1.webp" alt="" width="480" height="270" decoding="async" fetchpriority="high"></div>
+      <div class="filmstrip-frame"><img src="img/travel-2.webp" alt="" width="480" height="270" loading="lazy" decoding="async"></div>
+      <div class="filmstrip-frame"><img src="img/travel-3.webp" alt="" width="480" height="270" loading="lazy" decoding="async"></div>
+      <div class="filmstrip-frame"><img src="img/travel-4.webp" alt="" width="480" height="270" loading="lazy" decoding="async"></div>
+      <div class="filmstrip-frame"><img src="img/travel-5.webp" alt="" width="480" height="270" loading="lazy" decoding="async"></div>
       <!-- копии для бесшовной петли на телефоне -->
       <div class="filmstrip-frame dup" aria-hidden="true"><img src="img/travel-1.webp" alt="" width="480" height="270" loading="lazy" decoding="async"></div>
       <div class="filmstrip-frame dup" aria-hidden="true"><img src="img/travel-2.webp" alt="" width="480" height="270" loading="lazy" decoding="async"></div>
@@ -765,7 +770,7 @@ footer .wrap{padding-top:24px;padding-bottom:24px;font-size:14px;color:var(--mut
 </footer>
 
 <!-- Просмотр плана в большом размере -->
-<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Просмотр плана поездки">
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Просмотр плана поездки" aria-hidden="true">
   <button type="button" class="lb-close" aria-label="Закрыть">×</button>
   <div class="lightbox-inner">
     <img src="" alt="">
@@ -783,10 +788,12 @@ footer .wrap{padding-top:24px;padding-bottom:24px;font-size:14px;color:var(--mut
     var toggle = document.querySelector('.mobile-menu-toggle');
     var nav = document.getElementById('site-nav');
     if (!toggle || !nav) return;
-    function closeMenu() {
+    function closeMenu(returnFocus) {
+      var wasOpen = toggle.getAttribute('aria-expanded') === 'true';
       nav.classList.remove('open');
       toggle.setAttribute('aria-expanded', 'false');
       toggle.setAttribute('aria-label', 'Открыть меню');
+      if (returnFocus && wasOpen) toggle.focus();
     }
     toggle.addEventListener('click', function () {
       var isOpen = toggle.getAttribute('aria-expanded') === 'true';
@@ -798,22 +805,17 @@ footer .wrap{padding-top:24px;padding-bottom:24px;font-size:14px;color:var(--mut
       link.addEventListener('click', closeMenu);
     });
     document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape') closeMenu();
+      if (e.key === 'Escape' && nav.classList.contains('open')) {
+        closeMenu(true);
+      }
+    });
+    window.addEventListener('resize', function () {
+      if (window.innerWidth > 960) closeMenu(false);
     });
     document.addEventListener('click', function (e) {
       if (!nav.contains(e.target) && !toggle.contains(e.target)) closeMenu();
     });
   })();
-
-  document.querySelectorAll('a[href^="#"]').forEach(function (link) {
-    link.addEventListener('click', function (e) {
-      e.preventDefault();
-      var id = link.getAttribute('href').slice(1);
-      if (!id) return;
-      var target = document.getElementById(id);
-      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    });
-  });
 
   // Пауза бегущей ленты на телефоне, пока палец на ней
   (function () {
@@ -861,12 +863,14 @@ footer .wrap{padding-top:24px;padding-bottom:24px;font-size:14px;color:var(--mut
       lbImg.src = src;
       lbImg.alt = title;
       lb.classList.add('open');
+      lb.setAttribute('aria-hidden', 'false');
       document.body.classList.add('lb-open');
       lbClose.focus();
     }
 
     function closeBox() {
       lb.classList.remove('open');
+      lb.setAttribute('aria-hidden', 'true');
       lb.classList.remove('zoomed');
       document.body.classList.remove('lb-open');
       lbImg.onerror = null;
@@ -889,7 +893,30 @@ footer .wrap{padding-top:24px;padding-bottom:24px;font-size:14px;color:var(--mut
       if (e.target === lb || e.target.classList.contains('lightbox-inner')) closeBox();
     });
     document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape' && lb.classList.contains('open')) closeBox();
+      if (!lb.classList.contains('open')) return;
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        closeBox();
+        return;
+      }
+      if (e.key === 'Tab') {
+        var focusable = [lbClose];
+        if (!lbZoom.hidden) focusable.push(lbZoom);
+        if (!lb.contains(document.activeElement)) {
+          e.preventDefault();
+          lbClose.focus();
+          return;
+        }
+        var first = focusable[0];
+        var last = focusable[focusable.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
     });
   })();
 </script>
