@@ -76,6 +76,7 @@ header .wrap{padding-top:14px;padding-bottom:14px;display:flex;flex-wrap:wrap;ga
 header nav{display:flex;gap:22px;flex-wrap:wrap;align-items:center}
 header nav a{font-size:15px;text-decoration:none;color:var(--muted);font-weight:500}
 header nav a:hover{color:var(--ink)}
+.mobile-menu-toggle{display:none}
 
 /* кнопка в шапке: заливка + пульсирующее кольцо */
 header nav a.cta{
@@ -114,8 +115,26 @@ header nav a.cta::after{
   header nav a.cta:focus-visible{transform:none}
 }
 @media (max-width:640px){
-  header nav a:not(.cta){display:none}
-  header nav a.cta{font-size:15px;padding:11px 20px}
+  header .wrap{position:relative;flex-wrap:nowrap}
+  .mobile-menu-toggle{
+    display:inline-flex;flex-direction:column;justify-content:center;gap:5px;
+    width:44px;height:44px;padding:10px;border:1px solid var(--line);
+    border-radius:10px;background:#fff;color:var(--accent);cursor:pointer;
+  }
+  .mobile-menu-toggle span{display:block;width:22px;height:2px;border-radius:2px;background:currentColor;transition:transform .18s,opacity .18s}
+  .mobile-menu-toggle[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+  .mobile-menu-toggle[aria-expanded="true"] span:nth-child(2){opacity:0}
+  .mobile-menu-toggle[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+  header nav{
+    display:none;position:absolute;top:calc(100% + 1px);right:20px;z-index:20;
+    min-width:220px;max-width:calc(100vw - 40px);padding:10px;
+    flex-direction:column;align-items:stretch;gap:2px;
+    background:#fff;border:1px solid var(--line);border-radius:12px;
+    box-shadow:0 10px 28px rgba(35,27,46,.14);
+  }
+  header nav.open{display:flex}
+  header nav a:not(.cta){display:block;padding:10px 12px;font-size:15px}
+  header nav a.cta{display:flex;justify-content:center;margin-top:6px;font-size:15px;padding:11px 20px}
 }
 
 /* фотопленка */
@@ -378,7 +397,10 @@ footer .wrap{padding-top:24px;padding-bottom:24px;font-size:14px;color:var(--mut
 <header>
   <div class="wrap">
     <div class="logo">Олеся Ягода · путешествия</div>
-    <nav>
+    <button class="mobile-menu-toggle" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="site-nav">
+      <span></span><span></span><span></span>
+    </button>
+    <nav id="site-nav" aria-label="Основная навигация">
       <a href="#formats">Форматы</a>
       <a href="#concerts">Концерты</a>
       <a href="#delivery">Что получаете</a>
@@ -750,6 +772,33 @@ footer .wrap{padding-top:24px;padding-bottom:24px;font-size:14px;color:var(--mut
 </div>
 
 <script>
+  // Мобильное меню навигации
+  (function () {
+    var toggle = document.querySelector('.mobile-menu-toggle');
+    var nav = document.getElementById('site-nav');
+    if (!toggle || !nav) return;
+    function closeMenu() {
+      nav.classList.remove('open');
+      toggle.setAttribute('aria-expanded', 'false');
+      toggle.setAttribute('aria-label', 'Открыть меню');
+    }
+    toggle.addEventListener('click', function () {
+      var isOpen = toggle.getAttribute('aria-expanded') === 'true';
+      nav.classList.toggle('open', !isOpen);
+      toggle.setAttribute('aria-expanded', String(!isOpen));
+      toggle.setAttribute('aria-label', isOpen ? 'Открыть меню' : 'Закрыть меню');
+    });
+    nav.querySelectorAll('a').forEach(function (link) {
+      link.addEventListener('click', closeMenu);
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') closeMenu();
+    });
+    document.addEventListener('click', function (e) {
+      if (!nav.contains(e.target) && !toggle.contains(e.target)) closeMenu();
+    });
+  })();
+
   document.querySelectorAll('a[href^="#"]').forEach(function (link) {
     link.addEventListener('click', function (e) {
       e.preventDefault();
