@@ -115,10 +115,10 @@ header a.cta::after{
   header a.cta:focus-visible{transform:none}
 }
 @media (max-width:640px){
-  header .wrap{position:relative;flex-wrap:nowrap;gap:8px}
-  .logo{font-size:16px;white-space:nowrap}
-  .header-actions{display:flex;align-items:center;gap:7px;flex:0 0 auto}
-  header a.cta{font-size:12px;padding:8px 10px;min-height:40px}
+  header .wrap{position:relative;flex-wrap:wrap;gap:8px}
+  .logo{font-size:16px;white-space:nowrap;width:100%}
+  .header-actions{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%}
+  header a.cta{font-size:13px;padding:9px 14px;min-height:42px;text-decoration:none}
   .mobile-menu-toggle{
     display:inline-flex;flex-direction:column;justify-content:center;gap:5px;
     width:44px;height:44px;padding:10px;border:1px solid var(--line);
