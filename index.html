@@ -79,7 +79,7 @@ header nav a:hover{color:var(--ink)}
 .mobile-menu-toggle{display:none}
 
 /* кнопка в шапке: заливка + пульсирующее кольцо */
-header nav a.cta{
+header a.cta{
   color:#fff;font-weight:600;
   background:var(--accent);
   padding:11px 22px;
@@ -89,15 +89,15 @@ header nav a.cta{
   box-shadow:0 4px 14px rgba(78,53,128,.28);
   transition:background .18s, box-shadow .18s, transform .18s;
 }
-header nav a.cta:hover,
-header nav a.cta:focus-visible{
+header a.cta:hover,
+header a.cta:focus-visible{
   background:var(--accent-dark);color:#fff;
   transform:translateY(-1px);
   box-shadow:0 6px 20px rgba(78,53,128,.42);
 }
-header nav a.cta:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+header a.cta:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 /* кольцо на transform/opacity — не вызывает перерисовку страницы */
-header nav a.cta::after{
+header a.cta::after{
   content:"";position:absolute;inset:0;border-radius:inherit;
   border:1.5px solid rgba(78,53,128,.5);
   opacity:0;transform:scale(1);
@@ -110,12 +110,15 @@ header nav a.cta::after{
   60%,100%{opacity:0;transform:scale(1.22)}
 }
 @media (prefers-reduced-motion:reduce){
-  header nav a.cta::after{animation:none}
-  header nav a.cta:hover,
-  header nav a.cta:focus-visible{transform:none}
+  header a.cta::after{animation:none}
+  header a.cta:hover,
+  header a.cta:focus-visible{transform:none}
 }
 @media (max-width:640px){
-  header .wrap{position:relative;flex-wrap:nowrap}
+  header .wrap{position:relative;flex-wrap:nowrap;gap:8px}
+  .logo{font-size:16px;white-space:nowrap}
+  .header-actions{display:flex;align-items:center;gap:7px;flex:0 0 auto}
+  header a.cta{font-size:12px;padding:8px 10px;min-height:40px}
   .mobile-menu-toggle{
     display:inline-flex;flex-direction:column;justify-content:center;gap:5px;
     width:44px;height:44px;padding:10px;border:1px solid var(--line);
@@ -133,8 +136,7 @@ header nav a.cta::after{
     box-shadow:0 10px 28px rgba(35,27,46,.14);
   }
   header nav.open{display:flex}
-  header nav a:not(.cta){display:block;padding:10px 12px;font-size:15px}
-  header nav a.cta{display:flex;justify-content:center;margin-top:6px;font-size:15px;padding:11px 20px}
+  header nav a{display:block;padding:10px 12px;font-size:15px}
 }
 
 /* фотопленка */
@@ -397,9 +399,6 @@ footer .wrap{padding-top:24px;padding-bottom:24px;font-size:14px;color:var(--mut
 <header>
   <div class="wrap">
     <div class="logo">Олеся Ягода · путешествия</div>
-    <button class="mobile-menu-toggle" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="site-nav">
-      <span></span><span></span><span></span>
-    </button>
     <nav id="site-nav" aria-label="Основная навигация">
       <a href="#formats">Форматы</a>
       <a href="#concerts">Концерты</a>
@@ -407,8 +406,13 @@ footer .wrap{padding-top:24px;padding-bottom:24px;font-size:14px;color:var(--mut
       <a href="#case">Кейс</a>
       <a href="#pricing">Стоимость</a>
       <a href="#faq">Вопросы</a>
-      <a href="#contact" class="cta">Обсудить поездку</a>
     </nav>
+    <div class="header-actions">
+      <a href="#contact" class="cta">Обсудить поездку</a>
+      <button class="mobile-menu-toggle" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="site-nav">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
   </div>
 </header>
 
